@@ -1,10 +1,12 @@
 using System.IO.Ports;
+using System.Windows;
+using System.Windows.Forms;
 
 namespace DRVN17_ControlApp
 {
-    public partial class Form1 : Form
+    public partial class MainForm : Form
     {
-        public Form1()
+        public MainForm()
         {
             InitializeComponent();
         }
@@ -32,7 +34,6 @@ namespace DRVN17_ControlApp
             if (Combo_ComPort.Items.Count > 0)
                 Combo_ComPort.SelectedIndex = 0;
         }
-
         private void Combo_ComPort_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -45,6 +46,28 @@ namespace DRVN17_ControlApp
             if (!string.IsNullOrEmpty(selectedPort))
             {
                 MessageBox.Show("Selected: " + selectedPort);
+            }
+        }
+        private void LoadUserControl(UserControl uc)
+        {
+            RightContainer.Controls.Clear();
+            uc.Dock = DockStyle.Fill;
+            RightContainer.Controls.Add(uc);
+        }
+        private void MenuTree_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            var selectedNode = e.Node.Name;
+            if (selectedNode != null)
+            {
+                switch (selectedNode)
+                {
+                    case "MotorSetting":
+                        LoadUserControl(new UC_MotorSettings());
+                        MessageBox.Show("Hello");
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }
